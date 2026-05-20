@@ -304,7 +304,7 @@
                                 <th width="25%">Filename</th>
                                 <th width="20%">MD5 Hash</th>
                                 <th width="25%">SHA-256 (Section 63 BSA Compliant)</th>
-                                <th width="25%">SHA-3-256 (FIPS 202)</th>
+                                <th width="25%">SHA-3 / Keccak-256</th>
                             </tr>
                         </thead>
                         <tbody id="hashTableBody" style="background: white;"></tbody>
@@ -554,7 +554,7 @@
                         row.querySelector('.md5').innerText = CryptoJS.MD5(wordArray).toString();
                         row.querySelector('.sha256').innerText = CryptoJS.SHA256(wordArray).toString();
                         row.querySelector('.sha3').innerText = CryptoJS.SHA3(wordArray, { outputLength: 256 }).toString();
-                        logSystem(`SHA-3-256 calculated for ${file.name}`);
+                        logSystem(`SHA-3 / Keccak-256 calculated for ${file.name}`);
                     }
                     processQueue();
                 }, 50);
@@ -684,7 +684,7 @@
                         ['Originating IP', emailData.serverIP],
                         ['DKIM Status', emailData.dkim],
                         ['SHA-256 Hash', sha256],
-                        ['SHA-3-256 Hash', sha3]
+                        ['SHA-3 / Keccak-256 Hash', sha3]
                     ],
                     theme: 'grid',
                     headStyles: {
@@ -766,7 +766,7 @@
 
             doc.autoTable({
                 startY: 70,
-                head: [['#', 'Filename', 'SHA-256', 'SHA-3-256']],
+                head: [['#', 'Filename', 'SHA-256', 'SHA-3 / Keccak-256']],
                 body: rows,
                 theme: 'grid',
                 headStyles: {
@@ -825,7 +825,7 @@
                     }),
                     new TableCell({
                         children: [new Paragraph({
-                            children: [new TextRun({ text: "SHA-3-256", bold: true, color: "FFFFFF" })],
+                            children: [new TextRun({ text: "SHA-3 / Keccak-256", bold: true, color: "FFFFFF" })],
                             alignment: AlignmentType.CENTER
                         })],
                         shading: { fill: "003366" }
@@ -892,7 +892,7 @@
                 "Filename",
                 "MD5",
                 "SHA-256",
-                "SHA-3-256"
+                "SHA-3 / Keccak-256"
             ]];
 
             document.querySelectorAll("#hashTableBody tr").forEach(tr => {
@@ -927,7 +927,7 @@
 
         // ===== DOWNLOAD CSV =====
         function downloadSelectedCSV() {
-            let csv = "#,Subject,From,To,Date,Originating IP,DKIM,SHA-256,SHA-3-256\n";
+            let csv = "#,Subject,From,To,Date,Originating IP,DKIM,SHA-256,SHA-3 / Keccak-256\n";
 
             let counter = 1;
             const promises = [];
@@ -990,7 +990,7 @@
                 reader.onload = e => {
                     const wordArray = CryptoJS.lib.WordArray.create(e.target.result);
                     const hash = CryptoJS.SHA3(wordArray, { outputLength: 256 }).toString();
-                    logSystem(`SHA-3-256 calculated for ${file.name}`);
+                    logSystem(`SHA-3 / Keccak-256 calculated for ${file.name}`);
                     resolve(hash);
                 };
                 reader.readAsArrayBuffer(file);
